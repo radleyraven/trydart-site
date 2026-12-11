@@ -3,19 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dart™ — Copy 3, Paste 3 | Clipboard Slots for Mac</title>
-    <meta name="description" content="Stop going back and forth. Copy everything first, switch once, paste it all. Dart gives your Mac clipboard three slots. $4.99 one-time.">
-    <meta property="og:title" content="Dart — Stop Going Back and Forth">
-    <meta property="og:description" content="Three items. Six tab switches. Every single time. Dart fixes that.">
+    <title>Dart | Three clipboard slots for Mac</title>
+    <meta name="description" content="Save text to three slots, switch once, then paste in any order. Dart is coming to the Mac App Store.">
+    <meta property="og:title" content="Dart | Three clipboard slots for Mac">
+    <meta property="og:description" content="Save three snippets. Switch once. Paste in any order.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://trydart.app">
-    <meta property="og:image" content="https://trydart.app/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Dart — Stop Going Back and Forth">
-    <meta name="twitter:description" content="Three items. Six tab switches. Every single time. Dart fixes that.">
-    <meta name="twitter:image" content="https://trydart.app/og-image.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Dart | Three clipboard slots for Mac">
+    <meta name="twitter:description" content="Save three snippets. Switch once. Paste in any order.">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -197,8 +193,8 @@
         .faq-q { padding: 18px 0; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.2s; }
         .faq-q:hover { color: var(--accent); }
         .faq-a { padding: 0 0 18px; font-size: 14px; color: var(--muted); line-height: 1.7; display: none; }
-        .faq-item.open .faq-a { display: block; }
-        .faq-item.open .faq-arrow { transform: rotate(180deg); }
+        .faq-item[open] .faq-a { display: block; }
+        .faq-item[open] .faq-arrow { transform: rotate(180deg); }
         .faq-arrow { color: var(--dim); transition: transform 0.2s; font-size: 11px; }
 
         /* ── CTA ── */
@@ -262,6 +258,8 @@
             .email-form { flex-direction: column; }
             .how-step { flex-direction: column; gap: 16px; }
         }
+    .faq-q { list-style: none; }
+        .faq-q::-webkit-details-marker { display: none; }
     </style>
 </head>
 <body>
@@ -276,7 +274,7 @@
         <a href="#features">Features</a>
         <a href="#how">How It Works</a>
         <a href="#faq">FAQ</a>
-        <a href="https://github.com/radleyraven/trydart-site/releases/download/v1.0.0/Dart-1.0.0.dmg" class="nav-cta">Download</a>
+        <a href="#notify" class="nav-cta">Mac App Store</a>
     </div>
 </nav>
 
@@ -284,13 +282,13 @@
 <section class="hero">
     <div class="badge">🎯 Copy 3, Paste 3™</div>
     <h1>Stop going back and forth.</h1>
-    <p class="hero-pain">You need three things from three places. An address, a price, a name. A username, a password, a code. A headline, a link, a quote. But your clipboard only holds one thing. So you copy, switch, paste, switch back. <strong>Three items. Six switches. Every single time.</strong></p>
-    <p class="hero-fix">Dart lets you <span>copy everything first.</span> Switch once. Paste it all.</p>
+    <p class="hero-pain">A name, an address, a link. Instead of bouncing between windows after each copy, save all three while you’re at the source.</p>
+    <p class="hero-fix"><span>Save three things.</span> Switch once. Paste in any order.</p>
     <div class="hero-actions">
-        <a href="https://github.com/radleyraven/trydart-site/releases/download/v1.0.0/Dart-1.0.0.dmg" class="btn-primary">🎯 Download for Mac</a>
+        <a href="#notify" class="btn-primary">Coming to the Mac App Store</a>
         <a href="#demo" class="btn-secondary">▶ See It in Action</a>
     </div>
-    <p class="hero-price"><strong>$4.99 one-time purchase.</strong> Less than lunch. Yours forever. No tracking.</p>
+    <p class="hero-price"><strong>No Accessibility setup.</strong> Your usual copy and paste still work.</p>
 </section>
 
 <!-- DEMO: THE PROBLEM vs THE FIX -->
@@ -298,7 +296,7 @@
     <div class="demo-outer">
 
         <!-- ANIMATED DEMO -->
-        <div class="demo-label">See It in Action</div>
+        <div class="demo-label">See the Workflow</div>
         <div class="anim-demo" id="anim-demo">
             <!-- Source window -->
             <div class="anim-windows">
@@ -328,7 +326,7 @@
             <!-- Keystroke display -->
             <div class="anim-keystroke" id="anim-keystroke"></div>
             <!-- Status -->
-            <div class="anim-status" id="anim-status">Watch the magic ✨</div>
+            <div class="anim-status" id="anim-status">Three slots, one window switch</div>
         </div>
     </div>
 </section>
@@ -342,14 +340,14 @@
         <div class="uc-card">
             <div class="uc-emoji">📋</div>
             <h3>Form Fillers</h3>
-            <p>Name, email, phone — every signup, every application, every checkout. Copy once, paste everywhere.</p>
+            <p>Save a name, email, and phone number before switching to a form.</p>
             <div class="uc-example">D: your name → S: your email → F: your phone</div>
         </div>
         <div class="uc-card">
             <div class="uc-emoji">👨‍💻</div>
             <h3>Developers</h3>
-            <p>API keys, endpoints, and auth tokens from docs into your editor in one pass.</p>
-            <div class="uc-example">D: API_KEY → S: endpoint URL → F: auth token</div>
+            <p>Move an example command, endpoint, and error message from docs into your editor.</p>
+            <div class="uc-example">D: command → S: endpoint → F: error text</div>
         </div>
         <div class="uc-card">
             <div class="uc-emoji">📝</div>
@@ -368,154 +366,59 @@
 
 <!-- FEATURES -->
 <section class="features" id="features">
-    <div class="feat-label">Features</div>
-    <div class="feat-title">Everything You Need. Nothing You Don't.</div>
-    <div class="feat-grid">
-        <div class="feat-card">
-            <div class="feat-icon">🎯</div>
-            <h3>3 Persistent Slots</h3>
-            <p>Your slots survive new copies, app switches, and restarts. They hold until you replace them.</p>
-        </div>
-        <div class="feat-card">
-            <div class="feat-icon">🔍</div>
-            <h3>Searchable History</h3>
-            <p>Every copy is captured. Search your last 50 items by content or source app. Assign any item to a slot.</p>
-        </div>
-        <div class="feat-card">
-            <div class="feat-icon">⌨️</div>
-            <h3>Custom Hotkeys</h3>
-            <p>D, S, F by default. Switch to 1, 2, 3 or assign any key. Your keyboard, your rules.</p>
-        </div>
-        <div class="feat-card">
-            <div class="feat-icon">🏷️</div>
-            <h3>Named Slots</h3>
-            <p>Label your slots — "Address," "Price," "Contact." Know what's where at a glance.</p>
-        </div>
-        <div class="feat-card">
-            <div class="feat-icon">🎨</div>
-            <h3>Visual HUD</h3>
-            <p>A branded overlay flashes when you use a slot. Confirms the action, then disappears.</p>
-        </div>
-        <div class="feat-card">
-            <div class="feat-icon">🔒</div>
-            <h3>100% Private</h3>
-            <p>Everything stays on your Mac. No cloud. No analytics. No tracking. We never see what you copy.</p>
-        </div>
-    </div>
+ <div class="feat-label">Features</div>
+ <h2 class="feat-title">The essentials, right where you need them.</h2>
+ <div class="feat-grid">
+ <div class="feat-card"><div class="feat-icon" aria-hidden="true">🎯</div><h3>Three Persistent Slots</h3><p>Save plain text to D, S, and F. Slots stay put when you copy something else, switch apps, or quit Dart.</p></div>
+ <div class="feat-card"><div class="feat-icon" aria-hidden="true">🔍</div><h3>Searchable History</h3><p>Search up to 50 saved text snippets and reuse any of them. Automatic History is optional and starts off.</p></div>
+ <div class="feat-card"><div class="feat-icon" aria-hidden="true">⌨️</div><h3>Keyboard and Menu</h3><p>Choose D, S, or F from the slot picker. Use the default shortcuts where supported or open Dart from the current app’s Services menu.</p></div>
+ <div class="feat-card"><div class="feat-icon" aria-hidden="true">🏷️</div><h3>Slot Previews</h3><p>See what’s saved before you paste, or hide previews when you don’t want the text on screen.</p></div>
+ <div class="feat-card"><div class="feat-icon" aria-hidden="true">🎨</div><h3>Drag-and-Drop Shelf</h3><p>Drag text in or out where supported. If a field won’t accept a drop, choose Copy on the shelf and paste normally.</p></div>
+ <div class="feat-card"><div class="feat-icon" aria-hidden="true">🔒</div><h3>Local Storage</h3><p>Dart stores slots and History on your Mac. No account, analytics, or Dart cloud sync.</p></div>
+ </div>
 </section>
-
 <!-- HOW IT WORKS -->
 <section class="how" id="how">
-    <div class="how-label">How It Works</div>
-    <div class="how-title">Three Steps. Zero Tab-Switching.</div>
-    <div class="how-steps">
-        <div class="how-step">
-            <div class="how-num">1</div>
-            <div class="how-body">
-                <h3>Copy to a Slot</h3>
-                <p>Press ⌘+C like normal. Then immediately tap your slot key.</p>
-                <div class="how-keys"><span class="hk">⌘</span><span class="hk">C</span><span style="color:var(--dim)">→</span><span class="hk orange">D</span></div>
-                <p class="how-note">No slot key? Just a normal copy. Nothing changes.</p>
-            </div>
-        </div>
-        <div class="how-step">
-            <div class="how-num">2</div>
-            <div class="how-body">
-                <h3>Paste from a Slot</h3>
-                <p>Press ⌘+V then immediately tap the slot key. Your saved content pastes — even if you've copied other things since.</p>
-                <div class="how-keys"><span class="hk">⌘</span><span class="hk">V</span><span style="color:var(--dim)">→</span><span class="hk green">D</span></div>
-                <p class="how-note">Works in every app. Everywhere. System-wide.</p>
-            </div>
-        </div>
-        <div class="how-step">
-            <div class="how-num">3</div>
-            <div class="how-body">
-                <h3>That's It</h3>
-                <p>Click the dartboard in your menu bar to see your slots, browse history, or search past copies. But honestly — you'll barely need to. The keyboard does everything.</p>
-            </div>
-        </div>
-    </div>
+ <div class="how-label">How It Works</div>
+ <h2 class="how-title">Save, switch, paste.</h2>
+ <div class="how-steps">
+ <div class="how-step"><div class="how-num">1</div><div class="how-body"><h3>Save selected text</h3><p>Select text. In the current app’s Services menu, choose Dart: Save to Slot, then press D, S, or F.</p><div class="how-keys"><span class="hk">⌘⇧'</span><span style="color:var(--dim)">→</span><span class="hk orange">D</span></div><p class="how-note">U.S. keyboard shortcut: Command–Shift–apostrophe, then the slot letter.</p></div></div>
+ <div class="how-step"><div class="how-num">2</div><div class="how-body"><h3>Switch once and paste</h3><p>Put the cursor in the destination field, choose Dart: Paste from Slot from Services, then press the slot letter. In supported fields, no extra paste keystroke is needed.</p><div class="how-keys"><span class="hk">⌘⇧-</span><span style="color:var(--dim)">→</span><span class="hk green">D</span></div><p class="how-note">U.S. keyboard shortcut: Command–Shift–hyphen, then the slot letter. Shortcut availability depends on the app and keyboard layout.</p></div></div>
+ <div class="how-step"><div class="how-num">3</div><div class="how-body"><h3>Use the shelf when you need it</h3><p>Choose Show Dart Shelf from the Dart menu. Drag a snippet or click Copy, then use the destination app’s normal paste.</p></div></div>
+ </div>
 </section>
-
-<!-- MENU BAR PREVIEW -->
-<section class="menubar-section">
-    <div class="mb-label">Menu Bar App</div>
-    <div class="mb-title">Always There. Never in the Way.</div>
-    <div class="mb-sub">Click the dartboard to see your slots, search history, or assign items.</div>
-    <div class="mb-preview">
-        <div class="mb-header">
-            <div class="mb-logo">
-                <svg viewBox="0 0 28 28" fill="none" style="color:var(--accent);"><circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="14" r="7.5" stroke="currentColor" stroke-width="1.2"/><circle cx="14" cy="14" r="3" fill="#E85D3A"/></svg>
-                Dart
-            </div>
-            <div class="mb-meta">2/3 used</div>
-        </div>
-        <div class="mb-tabs"><div class="mb-tab active">Slots</div><div class="mb-tab">History</div></div>
-        <div class="mb-slots">
-            <div class="mb-slot">
-                <div class="mb-sk full">D</div>
-                <div class="mb-info"><div class="mb-name">Name</div><div class="mb-prev">Jane Cooper</div></div>
-            </div>
-            <div class="mb-slot">
-                <div class="mb-sk full">S</div>
-                <div class="mb-info"><div class="mb-name">Email</div><div class="mb-prev">jane@company.com</div></div>
-            </div>
-            <div class="mb-slot">
-                <div class="mb-sk mt">F</div>
-                <div class="mb-info"><div class="mb-empty">Empty — ⌘C then F to save</div></div>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- FAQ -->
 <section class="faq" id="faq">
     <div class="faq-label">FAQ</div>
-    <div class="faq-title">Questions</div>
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-        <div class="faq-q">Does normal copy/paste still work? <span class="faq-arrow">▼</span></div>
-        <div class="faq-a">Completely unchanged. Dart only activates when you press a slot key within half a second after ⌘+C or ⌘+V. If you don't, it's just normal copy and paste. Zero interference.</div>
-    </div>
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-        <div class="faq-q">Why D, S, F instead of 1, 2, 3? <span class="faq-arrow">▼</span></div>
-        <div class="faq-a">They're right next to the C key — so after ⌘+C your fingers are already there. Faster muscle memory. But you can switch to 1-2-3 or assign any keys you want in Settings.</div>
-    </div>
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-        <div class="faq-q">Why does it need Accessibility permission? <span class="faq-arrow">▼</span></div>
-        <div class="faq-a">Dart captures keyboard shortcuts system-wide — that's how it knows you pressed ⌘+C followed by D. macOS requires Accessibility permission for this. It's used exclusively for hotkey detection. No screen reading, no keystroke logging, no other purpose.</div>
-    </div>
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-        <div class="faq-q">Is my clipboard data sent anywhere? <span class="faq-arrow">▼</span></div>
-        <div class="faq-a">No. Everything stays on your Mac in local app storage. No cloud, no servers, no analytics. We literally cannot see what you copy.</div>
-    </div>
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-        <div class="faq-q">Why only 3 slots? <span class="faq-arrow">▼</span></div>
-        <div class="faq-a">Three is the sweet spot — you can remember what's in D, S, and F without thinking. More slots are unlockable as you use the app (up to 9). But 3 handles the vast majority of real-world use cases. Speed over storage.</div>
-    </div>
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-        <div class="faq-q">How much does it cost? <span class="faq-arrow">▼</span></div>
-        <div class="faq-a">Just $4.99 one-time purchase — less than lunch. No subscription, no premium tier, no "upgrade to unlock" games. Pay once, yours forever.</div>
-    </div>
-    <div class="faq-item" onclick="this.classList.toggle('open')">
-        <div class="faq-q">What about other clipboard managers? <span class="faq-arrow">▼</span></div>
-        <div class="faq-a">Most clipboard managers record everything and make you search later. Dart takes a different approach: intentional storage with instant recall. You decide what goes where. No popup menus, no scrolling through history to find what you need. Just keyboard shortcuts and muscle memory.</div>
-    </div>
+    <h2 class="faq-title">Questions</h2>
+    <details class="faq-item">
+        <summary class="faq-q">Do I need to enable Accessibility or Input Monitoring? <span class="faq-arrow" aria-hidden="true">▼</span></summary>
+        <div class="faq-a">No. The standard Dart workflow uses native macOS Services and the shelf. It doesn’t change Command-C or Command-V.</div>
+    </details>
+    <details class="faq-item">
+        <summary class="faq-q">What if a shortcut doesn’t work in an app? <span class="faq-arrow" aria-hidden="true">▼</span></summary>
+        <div class="faq-a">Try the current app’s Services menu. If it doesn’t offer the relevant service for that field, use the Dart shelf to drag the text or use Copy and paste normally.</div>
+    </details>
+    <details class="faq-item">
+        <summary class="faq-q">Does Dart record everything I copy? <span class="faq-arrow" aria-hidden="true">▼</span></summary>
+        <div class="faq-a">No. Dart saves the plain text you choose. Automatic History starts off, is optional on supported versions of macOS, and separately requires macOS clipboard access.</div>
+    </details>
+    <details class="faq-item">
+        <summary class="faq-q">Where are my slots and History stored? <span class="faq-arrow" aria-hidden="true">▼</span></summary>
+        <div class="faq-a">In Dart’s local app storage. Dart doesn’t send this data to us. See the <a href='/privacy.html'>Privacy Policy</a> for details.</div>
+    </details>
 </section>
 
 <!-- CTA -->
 <section class="cta" id="notify">
-    <h2>Ready to stop switching?</h2>
-    <p>Three clipboard slots. One download. No subscription.</p>
-    <div style="margin-bottom: 16px;">
-        <a href="https://github.com/radleyraven/trydart-site/releases/download/v1.0.0/Dart-1.0.0.dmg" class="btn-primary" style="font-size: 18px; padding: 18px 36px;">🎯 Download Dart for Mac</a>
-    </div>
-    <p class="form-note">macOS 14+ · $4.99 one-time · No subscription</p>
-    <p class="form-note" style="margin-top: 12px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.6;">First launch: macOS may show a security prompt. Go to System Settings → Privacy & Security → click Open Anyway. This is normal for apps downloaded outside the App Store.</p>
+    <h2>Coming to the Mac App Store</h2>
+    <p>Three clipboard slots for Mac. No download is available yet.</p>
+    <p class="form-note">Questions? <a href="/support.html" style="color:inherit;text-decoration:underline">Contact Dart support</a>.</p>
 </section>
 
 <footer>
-    <div class="footer-slogan"><span>Dart™</span> — Aim. Copy. Paste.™</div>
-    <div class="footer-links">© 2026 Radley Raven · <a href="/privacy.html">Privacy</a> · Built in San Diego 🌴</div>
+    <div class="footer-slogan"><span>Dart™</span> · Aim. Copy. Paste.™</div>
+    <div class="footer-links">© 2026 Radley Raven · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a> · Built in San Diego 🌴</div>
 </footer>
 
 <script>
@@ -542,7 +445,7 @@
         const ks = document.getElementById('anim-keystroke');
         const st = document.getElementById('anim-status');
         if (ks) ks.innerHTML = '';
-        if (st) { st.textContent = 'Watch the magic ✨'; st.classList.remove('done'); }
+        if (st) { st.textContent = 'Three slots, one window switch'; st.classList.remove('done'); }
     }
     
     function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
@@ -564,7 +467,7 @@
             const slotVal = document.getElementById('aslot-' + item.key.toLowerCase() + '-val');
             
             row.classList.add('highlight');
-            ks.innerHTML = '<span class="ks-copy">⌘C → ' + item.key + '</span>';
+            ks.innerHTML = '<span class="ks-copy">Save to Slot → ' + item.key + '</span>';
             await sleep(600);
             slot.classList.add('filled');
             slotVal.textContent = item.val;
@@ -579,12 +482,12 @@
         await sleep(1000);
         
         // PASTE PHASE
-        st.textContent = 'Pasting into email...';
-        for (const item of items) {
+        st.textContent = 'Pasting in a different order…';
+        for (const item of [items[2], items[0], items[1]]) {
             const fill = document.getElementById('afill-' + item.field);
             const slot = document.getElementById('aslot-' + item.key.toLowerCase());
             
-            ks.innerHTML = '<span class="ks-paste">⌘V → ' + item.key + '</span>';
+            ks.innerHTML = '<span class="ks-paste">Paste from Slot → ' + item.key + '</span>';
             slot.classList.add('pasting');
             await sleep(400);
             fill.textContent = item.val;
@@ -615,7 +518,7 @@
     }, { threshold: 0.3 });
     
     const el = document.getElementById('anim-demo');
-    if (el) observer.observe(el);
+    if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) observer.observe(el);
 })();
 
 </script>
