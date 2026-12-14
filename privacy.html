@@ -17,13 +17,17 @@ p{margin:.4rem 0 .8rem}
 <h1>Dart for Mac: Privacy Policy</h1>
 <p>Applies to Dart from the Mac App Store.</p>
 <h2>What stays on your Mac</h2>
-<p>Dart does not require an account. Dart does not send your slot contents, clipboard text, or history to us. The app has no analytics, ads, or tracking.</p>
+<p>Dart does not require an account. Dart does not send your slot contents, clipboard text, or history to us. The app has no analytics, ads, or third-party tracking.</p>
 <p>When you explicitly save selected text or drag text to a slot, Dart stores the plain text in that slot and in History on your Mac. History keeps up to 50 distinct entries. Slots and History are stored in Dart’s app container and remain there when you quit. Dart does not provide app-level encryption for this text. Avoid saving passwords or other secrets.</p>
+<h2>Copy Three</h2>
+<p>When you start Copy 3, Dart checks for new supported text on the clipboard for that session, including when you switch apps. It skips certain password apps and items marked sensitive, but cannot detect every secret. Copy 3 ends after three clips, when you choose Done or Cancel, or after 45 seconds if unfinished. Three clips replace all three slots together. Done keeps one or two clips in the first slots and leaves the others unchanged. These clips are saved in local History. Cancel or a timeout leaves your slots unchanged. Choosing a slot for paste puts that clip on this Mac’s clipboard.</p>
 <h2>Optional Automatic History</h2>
 <p>Automatic History is off when Dart starts. On supported macOS versions, you can turn it on after granting clipboard access through macOS. While enabled, Dart checks for new plain-text clipboard items and may save them to History; it does not change your slots. Dart tries to skip items marked as sensitive and certain password apps, but it cannot detect all sensitive text. You can turn Automatic History off or revoke clipboard access in macOS. Turning it off does not delete items already saved.</p>
 <h2>Copying and clearing</h2>
+<p>When you click an empty slot or use the clipboard icon to replace a filled slot in the expanded shelf, Dart checks the clipboard for one supported plain-text clip and stores it in that slot and local History. These actions do not read the clipboard in the background. Empty, unsupported, or blocked content leaves the slot unchanged.</p>
 <p>When you choose Copy, Dart puts the selected text on the system clipboard. Apple’s clipboard features, including Universal Clipboard if enabled, are controlled by macOS. Dart itself does not run a cloud sync service.</p>
-<p>You can remove individual History items or clear History from the shelf. Clearing History does not clear saved slots or the system clipboard. Saving new text to a slot replaces its prior value.</p>
+<p>History can rank saved clips by how often you copy them from Dart. For each History entry, Dart keeps a local count of successful copies from the app to the Mac clipboard. Dart does not record when or where you paste or send these counts anywhere. Copying a slot whose clip is no longer in History does not put it back.</p>
+<p>You can remove individual items or clear History from the Dart menu’s History window. Removing an item clears its reuse count too. Clearing History does not clear saved slots or the system clipboard. Saving new text to a slot replaces its prior value.</p>
 <h2>Support</h2>
 <p>Questions about this policy? Email <a href="mailto:radleyraven@gmail.com">radleyraven@gmail.com</a>. If you email for support, we receive the address and information you choose to send so we can respond. Please don’t include clipboard contents or other sensitive information. You can use the same address to ask about deleting a support message.</p>
 </main></body>
