@@ -20,7 +20,7 @@
 <script>
 (()=>{'use strict';
 const q=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], ids=['12 Cedar Lane','$1,250,000','agent@example.com'];
-const copies=all('[data-copy]'), slots=all('[data-slot]'), fields=all('[data-paste]'), start=q('#start'), sw=q('#switch'), reset=q('#reset'), src=q('#source'), dest=q('#destination'), status=q('#status');
+const copies=all('[data-copy]'), slots=all('[data-slot]'), fields=all('[data-paste]').sort((a,b)=>Number(a.dataset.paste)-Number(b.dataset.paste)), start=q('#start'), sw=q('#switch'), reset=q('#reset'), src=q('#source'), dest=q('#destination'), status=q('#status');
 let order=[], selected=-1, filled=new Set();
 const say=s=>status.textContent=s;
 function updateSlots() {
