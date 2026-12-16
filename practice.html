@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Practice copying three pieces of text and pasting them into a sample listing with the Dart desktop app.">
+<title>Dart | Practice with the real app</title>
+<link rel="canonical" href="https://trydart.app/practice.html">
+<link rel="icon" href="/favicon.png" type="image/png">
+<style>
+:root{color-scheme:light;--ink:#151519;--paper:#f6f3ee;--orange:#ff7047;--action:#ab3719;--muted:#595451;--line:#d9d1c6;--panel:#fffcf7;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{width:min(980px,calc(100% - 40px));margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}a{color:var(--action);text-underline-offset:3px}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:760;color:var(--ink);text-decoration:none}.brand img{border-radius:9px}.intro{padding:38px 0 16px}.tag{margin:0 0 10px;color:var(--action);font:700 .76rem var(--mono);text-transform:uppercase;letter-spacing:.12em}h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.03;letter-spacing:-.05em;margin:0 0 12px}h2{font-size:1.22rem;margin:0 0 8px}p{margin:0 0 12px}.muted,footer{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin:8px 0 24px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.values{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 14px;font:.95rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}ol{margin:0;padding-left:20px}li+li{margin-top:8px}kbd{font:650 .87em var(--mono);white-space:nowrap;border:1px solid var(--line);background:var(--paper);padding:1px 4px;border-radius:4px}label{display:block;font-weight:650;margin-top:10px}input{display:block;width:100%;min-width:0;margin-top:4px;padding:9px 10px;background:white;color:var(--ink);border:1px solid #9d9287;border-radius:7px;font:inherit}button{font:inherit;font-weight:650;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--paper);cursor:pointer}button.primary{background:var(--action);color:white;border-color:var(--action)}button:hover{box-shadow:inset 0 0 0 1px currentColor}:focus-visible{outline:3px solid var(--action);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.status{margin:10px 0 0;min-height:1.55em;font-weight:600}.privacy{font-size:.9rem}footer{border-top:1px solid var(--line);padding:14px 0 24px;font-size:.9rem}@media(max-width:690px){.grid{grid-template-columns:1fr}.intro{padding-top:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="/"><img src="/favicon.png" width="35" height="35" alt="">Dart</a><a href="/support.html">Support</a></header>
+<main>
+<div class="intro"><p class="tag">Dart practice</p><h1>Copy three. Switch once.</h1><p class="muted">Try a sample listing with the Dart desktop app. This page gives you real fields to paste into, not a simulated shelf.</p></div>
+<div class="grid">
+<section class="card" aria-labelledby="source"><h2 id="source">1. Copy from Notepad</h2><p>Type these sample lines in Notepad (TextEdit on Mac):</p><pre class="values">12 Cedar Lane
+$1,250,000
+agent@example.com</pre>
+<ol><li>Click <strong>Copy 3</strong> on the Dart shelf.</li><li>Select and copy each line separately, in the order shown, with <kbd>Ctrl+C</kbd> (<kbd>⌘C</kbd> on Mac).</li><li>Switch back here after the third copy.</li></ol></section>
+<section class="card" aria-labelledby="target"><h2 id="target">2. Paste into the listing</h2><p class="muted" id="tip">Click a field, click its slot on the Dart shelf, then press <kbd>Ctrl+V</kbd> (<kbd>⌘V</kbd> on Mac). Don’t click back into the field. If the text lands there, the shelf kept your cursor in place.</p>
+<label for="email">Agent email · Slot 9</label><input id="email" type="text" inputmode="email" autocomplete="off" spellcheck="false">
+<label for="street">Street address · Slot 7</label><input id="street" type="text" autocomplete="off" spellcheck="false">
+<label for="price">List price · Slot 8</label><input id="price" type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+<div class="actions"><button class="primary" type="button" id="check">Check my paste</button><button type="button" id="reset">Clear fields</button></div>
+<p class="status" id="status" role="status"></p>
+<noscript><p>The fields still work without JavaScript; compare the pasted values with the sample lines.</p></noscript></section>
+</div>
+</main>
+<footer>Use sample text only. This page doesn’t submit or store what you type or paste.</footer>
+</div>
+<script>
+const expected=[['email','Agent email','agent@example.com'],['street','Street address','12 Cedar Lane'],['price','List price','$1,250,000']];
+const byId=id=>document.getElementById(id);
+byId('check').addEventListener('click',()=>{
+const retry=expected.filter(([id,,value])=>byId(id).value!==value).map(([,label])=>label);
+byId('status').textContent=retry.length?'Check: '+retry.join(', ')+'.':'All three match. Nice work.';
+});
+byId('reset').addEventListener('click',()=>{
+for(const [id] of expected)byId(id).value='';
+byId('status').textContent='Fields cleared.';
+byId('email').focus();
+});
+</script>
+</body>
+</html>
